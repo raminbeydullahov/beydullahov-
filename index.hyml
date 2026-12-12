@@ -1,1 +1,201 @@
 
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#eeeae2">
+<title>BEYDULLAHOV — Private Grooming</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eeeae2;--ink:#191917;--muted:#77736c;--line:#d5d0c7;--accent:#a52d27}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'DM Sans',sans-serif}
+button,input,select{font:inherit}
+button{cursor:pointer}
+.app{max-width:520px;margin:auto;min-height:100vh;padding-bottom:85px}
+header{padding:20px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between}
+.brand{font:24px 'Playfair Display',serif;letter-spacing:2px}
+.lang button{border:0;background:transparent;font-size:11px;color:var(--muted)}
+.lang button.active{color:var(--accent);font-weight:700}
+.page{display:none;padding:22px}
+.page.active{display:block}
+.eyebrow{font-size:10px;letter-spacing:3px;color:var(--accent);font-weight:700}
+h1,h2,h3{font-family:'Playfair Display',serif;font-weight:500}
+h1{font-size:48px;line-height:1.02;margin:15px 0}
+h2{font-size:36px;margin:12px 0}
+h3{font-size:23px;margin:12px 0}
+p{line-height:1.6}
+.muted{color:var(--muted);font-size:13px}
+.hero{height:470px;position:relative;margin-top:22px;background:#242321;overflow:hidden}
+.hero img{width:100%;height:100%;object-fit:cover;filter:grayscale(100%)}
+.hero:after{content:"";position:absolute;inset:30% 0 0;background:linear-gradient(transparent,rgba(0,0,0,.8))}
+.hero-text{position:absolute;z-index:2;bottom:25px;left:22px;color:white}
+.hero-text h2{font-size:42px}
+.hero-text p{font-size:10px;letter-spacing:2px}
+.btn{padding:15px 22px;background:var(--ink);color:white;border:0;font-size:11px;letter-spacing:1.5px;text-transform:uppercase}
+.btn.red{background:var(--accent)}
+.btn.outline{background:transparent;border:1px solid var(--ink);color:var(--ink)}
+.heading{display:flex;justify-content:space-between;align-items:center;margin:35px 0 14px}
+.heading h3{margin:0}
+.service{padding:17px 0;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:12px}
+.service strong{font:20px 'Playfair Display',serif}
+.service small{display:block;color:var(--muted);font-size:12px;margin-top:5px}
+.price{white-space:nowrap;font-size:14px}
+.editorial{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:25px 0}
+.editorial img{width:100%;height:190px;object-fit:cover;filter:grayscale(100%)}
+.editorial div:nth-child(2){padding-top:28px}
+.editorial p{font:20px 'Playfair Display',serif}
+form label{display:block;font-size:11px;letter-spacing:1px;margin-top:15px}
+input,select{width:100%;padding:14px;background:transparent;border:1px solid var(--line);margin-top:8px;border-radius:0}
+.slots{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}
+.slot{padding:12px 4px;border:1px solid var(--line);background:transparent;font-size:12px}
+.slot.selected{background:var(--ink);color:white}
+.products{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.product img{width:100%;height:180px;object-fit:cover;background:#ded9d0}
+.product h3{font-size:21px;margin:9px 0}
+.product p{font-size:12px;color:var(--muted);margin:5px 0}
+.product strong{font-size:12px}
+.info{padding:20px 0;border-top:1px solid var(--line)}
+nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:520px;background:var(--bg);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,1fr);padding:11px 4px 17px;z-index:5}
+nav button{border:0;background:transparent;color:var(--muted);font-size:9px}
+nav button.active{color:var(--accent);font-weight:700}
+nav span{display:block;font-size:18px;margin-bottom:5px}
+footer{text-align:center;padding:28px 0;font-size:9px;letter-spacing:2px;color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+ <div class="brand">BEYDULLAHOV</div>
+ <div class="lang"><button id="ru" class="active" onclick="setLang('ru')">RU</button> / <button id="az" onclick="setLang('az')">AZ</button></div>
+</header>
+
+<section class="page active" id="home">
+ <div class="eyebrow" data-t="intro">THE ART OF PERSONAL STYLE</div>
+ <h1 data-t="headline">More than<br>a haircut.</h1>
+ <p class="muted" data-t="subhead">Индивидуальный стиль. Точность деталей. Твой образ.</p>
+ <div class="hero">
+  <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=1000" alt="Fashion portrait">
+  <div class="hero-text">
+   <p>BEYDULLAHOV · PRIVATE GROOMING</p>
+   <h2>Define<br>your style.</h2>
+   <button class="btn red" onclick="show('booking')" data-t="book">Записаться ↗</button>
+  </div>
+ </div>
+ <div class="heading"><h3 data-t="services">Selected services</h3><span class="eyebrow">01 / 03</span></div>
+ <div class="service"><div><strong data-t="haircut">Haircut</strong><small data-t="haircutDesc">Стрижка и укладка · 60 минут</small></div><span class="price">30 AZN</span></div>
+ <div class="service"><div><strong data-t="beard">Beard grooming</strong><small data-t="beardDesc">Оформление бороды · 30 минут</small></div><span class="price">15 AZN</span></div>
+ <div class="service"><div><strong data-t="combo">Complete look</strong><small data-t="comboDesc">Стрижка + борода · 90 минут</small></div><span class="price">45 AZN</span></div>
+ <div class="editorial">
+  <div><img src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=600" alt="Men's fashion"><span class="eyebrow">THE EDITORIAL</span><p data-t="editorial1">Style is a personal statement.</p></div>
+  <div><img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=600" alt="Portrait"><span class="eyebrow">THE EXPERIENCE</span><p data-t="editorial2">Details make the difference.</p></div>
+ </div>
+ <div class="heading"><h3 data-t="grooming">Men's grooming</h3></div>
+ <p class="muted" data-t="groomingDesc">Средства для волос, бороды и ежедневного ухода.</p>
+ <button class="btn outline" onclick="show('shop')" data-t="catalog">Открыть каталог ↗</button>
+</section>
+
+<section class="page" id="booking">
+ <div class="eyebrow">YOUR APPOINTMENT</div>
+ <h2 data-t="bookingTitle">Make it personal.</h2>
+ <p class="muted" data-t="bookingDesc">Выбери услугу и удобное время.</p>
+ <form onsubmit="sendBooking(event)">
+  <label data-t="chooseService">Услуга</label>
+  <select id="service"><option value="haircut">Стрижка — 30 AZN · 60 мин</option><option value="beard">Борода — 15 AZN · 30 мин</option><option value="combo">Стрижка + борода — 45 AZN · 90 мин</option></select>
+  <label data-t="chooseDate">Дата</label>
+  <input id="date" type="date" required>
+  <label data-t="chooseTime">Время</label>
+  <div class="slots" id="slots">
+   <button type="button" class="slot" onclick="pick(this)">11:00</button><button type="button" class="slot" onclick="pick(this)">11:30</button><button type="button" class="slot" onclick="pick(this)">12:00</button>
+   <button type="button" class="slot" onclick="pick(this)">12:30</button><button type="button" class="slot" onclick="pick(this)">13:00</button><button type="button" class="slot" onclick="pick(this)">13:30</button>
+   <button type="button" class="slot" onclick="pick(this)">14:00</button><button type="button" class="slot" onclick="pick(this)">14:30</button><button type="button" class="slot" onclick="pick(this)">15:00</button>
+   <button type="button" class="slot" onclick="pick(this)">15:30</button><button type="button" class="slot" onclick="pick(this)">16:00</button><button type="button" class="slot" onclick="pick(this)">16:30</button>
+   <button type="button" class="slot" onclick="pick(this)">17:00</button><button type="button" class="slot" onclick="pick(this)">17:30</button><button type="button" class="slot" onclick="pick(this)">18:00</button>
+   <button type="button" class="slot" onclick="pick(this)">18:30</button><button type="button" class="slot" onclick="pick(this)">19:00</button><button type="button" class="slot" onclick="pick(this)">19:30</button><button type="button" class="slot" onclick="pick(this)">20:00</button>
+  </div>
+  <label data-t="name">Имя</label><input id="name" required>
+  <label data-t="phone">Телефон</label><input id="phone" type="tel" placeholder="+994" required>
+  <button class="btn red" style="width:100%;margin-top:18px" type="submit" data-t="continue">Продолжить ↗</button>
+  <p class="muted" id="bookingMessage"></p>
+ </form>
+</section>
+
+<section class="page" id="appointments">
+ <div class="eyebrow">YOUR HISTORY</div><h2 data-t="myAppointments">Мои записи.</h2>
+ <div class="info"><h3 data-t="noAppointments">Пока нет записей</h3><p class="muted" data-t="noAppointmentsDesc">Здесь появятся твои предстоящие визиты и история.</p><button class="btn" onclick="show('booking')" data-t="book">Записаться</button></div>
+</section>
+
+<section class="page" id="shop">
+ <div class="eyebrow">MEN'S GROOMING DEPARTMENT</div><h2 data-t="shopTitle">The grooming selection.</h2>
+ <p class="muted" data-t="shopDesc">Отборные средства для волос, бороды и ежедневного ухода.</p>
+ <div class="products">
+  <div class="product"><img src="https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?w=600" alt="Hair care"><h3 data-t="hairCare">Hair care</h3><p data-t="hairCareDesc">Шампуни и укладка</p><strong data-t="soon">Скоро в каталоге</strong></div>
+  <div class="product"><img src="https://images.unsplash.com/photo-1621607512214-68297480165e?w=600" alt="Beard care"><h3 data-t="beardCare">Beard care</h3><p data-t="beardCareDesc">Масла, бальзамы, шампуни</p><strong data-t="soon">Скоро в каталоге</strong></div>
+  <div class="product"><img src="https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?w=600" alt="Daily care"><h3 data-t="dailyCare">Daily care</h3><p data-t="dailyCareDesc">Ежедневный уход</p><strong data-t="soon">Скоро в каталоге</strong></div>
+  <div class="product"><img src="https://images.unsplash.com/photo-1598440947619-2c35fc9aa908?w=600" alt="Styling"><h3 data-t="styling">Styling</h3><p data-t="stylingDesc">Пасты и помады</p><strong data-t="soon">Скоро в каталоге</strong></div>
+ </div>
+</section>
+
+<section class="page" id="profile">
+ <div class="eyebrow">PERSONAL ACCOUNT</div><h2 data-t="profileTitle">Your profile.</h2>
+ <div class="info"><h3 data-t="welcome">Добро пожаловать</h3><p class="muted" data-t="profileDesc">Здесь будут твои данные, история визитов и отзывы.</p></div>
+ <div class="info"><h3>BEYDULLAHOV CLUB</h3><p class="muted" data-t="clubDesc">Персональные предложения и привилегии.</p></div>
+</section>
+
+<footer>BEYDULLAHOV · PRIVATE GROOMING · BAKU</footer>
+<nav>
+ <button class="active" onclick="show('home',this)"><span>⌂</span><b data-t="navHome">Главная</b></button>
+ <button onclick="show('booking',this)"><span>＋</span><b data-t="navBook">Запись</b></button>
+ <button onclick="show('appointments',this)"><span>▤</span><b data-t="navVisits">Визиты</b></button>
+ <button onclick="show('shop',this)"><span>◇</span><b data-t="navShop">Уход</b></button>
+ <button onclick="show('profile',this)"><span>○</span><b data-t="navProfile">Профиль</b></button>
+</nav>
+</div>
+
+<script>
+const translations={
+ru:{
+intro:"THE ART OF PERSONAL STYLE",headline:"Больше, чем<br>просто стрижка.",subhead:"Индивидуальный стиль. Точность деталей. Твой образ.",book:"Записаться ↗",services:"Выбранные услуги",haircut:"Стрижка",haircutDesc:"Стрижка и укладка · 60 минут",beard:"Оформление бороды",beardDesc:"Оформление бороды · 30 минут",combo:"Полный образ",comboDesc:"Стрижка + борода · 90 минут",editorial1:"Стиль — это личное заявление.",editorial2:"Детали создают разницу.",grooming:"Мужской уход",groomingDesc:"Средства для волос, бороды и ежедневного ухода.",catalog:"Открыть каталог ↗",bookingTitle:"Твоя запись.",bookingDesc:"Выбери услугу и удобное время.",chooseService:"Услуга",chooseDate:"Дата",chooseTime:"Время",name:"Имя",phone:"Телефон",continue:"Продолжить ↗",myAppointments:"Мои записи.",noAppointments:"Пока нет записей",noAppointmentsDesc:"Здесь появятся твои предстоящие визиты и история.",shopTitle:"Мужской уход.",shopDesc:"Отборные средства для волос, бороды и ежедневного ухода.",hairCare:"Уход за волосами",hairCareDesc:"Шампуни и укладка",beardCare:"Уход за бородой",beardCareDesc:"Масла, бальзамы, шампуни",dailyCare:"Ежедневный уход",dailyCareDesc:"Средства ежедневного ухода",styling:"Стайлинг",stylingDesc:"Пасты и помады",soon:"Скоро в каталоге",profileTitle:"Твой профиль.",welcome:"Добро пожаловать",profileDesc:"Здесь будут твои данные, история визитов и отзывы.",clubDesc:"Персональные предложения и привилегии.",navHome:"Главная",navBook:"Запись",navVisits:"Визиты",navShop:"Уход",navProfile:"Профиль"
+},
+az:{
+intro:"ŞƏXSİ ÜSLUB SƏNƏTİ",headline:"Sadəcə<br>saç kəsimi deyil.",subhead:"Fərdi üslub. Detallara dəqiqlik. Sənin obrazın.",book:"Yazılmaq ↗",services:"Seçilmiş xidmətlər",haircut:"Saç kəsimi",haircutDesc:"Saç kəsimi və düzüm · 60 dəqiqə",beard:"Saqqal baxımı",beardDesc:"Saqqal forması · 30 dəqiqə",combo:"Tam obraz",comboDesc:"Saç + saqqal · 90 dəqiqə",editorial1:"Üslub şəxsi ifadədir.",editorial2:"Fərqi detallar yaradır.",grooming:"Kişi baxımı",groomingDesc:"Saç, saqqal və gündəlik qulluq məhsulları.",catalog:"Kataloqa bax ↗",bookingTitle:"Sənin görüşün.",bookingDesc:"Xidmət və uyğun vaxtı seç.",chooseService:"Xidmət",chooseDate:"Tarix",chooseTime:"Saat",name:"Ad",phone:"Telefon",continue:"Davam et ↗",myAppointments:"Mənim rezervasiyalarım.",noAppointments:"Hələ rezervasiya yoxdur",noAppointmentsDesc:"Gələcək görüşlərin və tarixçən burada görünəcək.",shopTitle:"Kişi baxımı.",shopDesc:"Saç və saqqal üçün seçilmiş qulluq məhsulları.",hairCare:"Saç baxımı",hairCareDesc:"Şampunlar və düzüm vasitələri",beardCare:"Saqqal baxımı",beardCareDesc:"Yağlar, balzamlar, şampunlar",dailyCare:"Gündəlik qulluq",dailyCareDesc:"Gündəlik qulluq vasitələri",styling:"Stil vasitələri",stylingDesc:"Pastalar və pomadalar",soon:"Tezliklə kataloqda",profileTitle:"Sənin profilin.",welcome:"Xoş gəlmisən",profileDesc:"Şəxsi məlumatların, görüş tarixçən və rəylərin burada olacaq.",clubDesc:"Fərdi təkliflər və üstünlüklər.",navHome:"Ana səhifə",navBook:"Yazılmaq",navVisits:"Görüşlər",navShop:"Baxım",navProfile:"Profil"
+}
+};
+let lang="ru",selectedTime="";
+function setLang(l){
+ lang=l;document.documentElement.lang=l;
+ document.getElementById("ru").classList.toggle("active",l==="ru");
+ document.getElementById("az").classList.toggle("active",l==="az");
+ document.querySelectorAll("[data-t]").forEach(el=>{
+  const key=el.dataset.t;
+  if(translations[l][key])el.innerHTML=translations[l][key];
+ });
+ document.getElementById("service").options[0].text=l==="ru"?"Стрижка — 30 AZN · 60 мин":"Saç kəsimi — 30 AZN · 60 dəq";
+ document.getElementById("service").options[1].text=l==="ru"?"Борода — 15 AZN · 30 мин":"Saqqal — 15 AZN · 30 dəq";
+ document.getElementById("service").options[2].text=l==="ru"?"Стрижка + борода — 45 AZN · 90 мин":"Saç + saqqal — 45 AZN · 90 dəq";
+}
+function show(id,btn){
+ document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+ document.getElementById(id).classList.add("active");
+ document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
+ if(btn)btn.classList.add("active");
+ else document.querySelectorAll("nav button")[["home","booking","appointments","shop","profile"].indexOf(id)].classList.add("active");
+ window.scrollTo(0,0);
+}
+function pick(btn){
+ document.querySelectorAll(".slot").forEach(b=>b.classList.remove("selected"));
+ btn.classList.add("selected");selectedTime=btn.textContent;
+}
+function sendBooking(e){
+ e.preventDefault();
+ const msg=document.getElementById("bookingMessage");
+ if(!selectedTime){msg.textContent=lang==="ru"?"Выбери время.":"Saatı seç.";return;}
+ msg.textContent=lang==="ru"?"Это демонстрация. Реальная запись подключается следующим этапом.":"Bu nümayiş versiyasıdır. Real rezervasiya növbəti mərhələdə qoşulacaq.";
+}
+document.getElementById("date").min=new Date().toISOString().split("T")[0];
+</script>
+</body>
+</html>
+
