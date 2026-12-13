@@ -4,339 +4,387 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#eae6dd">
-<title>BEYDULLAHOV — Private Grooming</title>
+<meta name="theme-color" content="#f5f5f3">
+<title>BEYDULLAHOV — HAIR ARTIST</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap');
-
-:root {
-  --bg:#eae6dd;
-  --ink:#191917;
-  --muted:#77736c;
-  --line:#cbc5ba;
-  --red:#a52d27;
-}
+:root{--bg:#f5f5f3;--ink:#171717;--muted:#777;--line:#dededb;--white:#fff}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:'DM Sans',sans-serif}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"DM Sans",sans-serif}
 button,input,select{font:inherit}
 button{cursor:pointer}
-.app{max-width:520px;margin:auto;min-height:100vh;padding-bottom:85px}
-header{padding:22px 20px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}
-.logo{font:25px 'Playfair Display',serif;letter-spacing:2px}
-.lang button{border:0;background:none;color:var(--muted);font-size:12px}
-.lang button.active{color:var(--red);font-weight:bold}
-.page{display:none;padding:22px}
-.page.active{display:block}
-.eyebrow{font-size:10px;letter-spacing:3px;color:var(--red);font-weight:bold}
-h1,h2,h3{font-family:'Playfair Display',serif;font-weight:500}
-h1{font-size:48px;line-height:1.05;margin:15px 0}
-h2{font-size:37px;line-height:1.1;margin:14px 0}
-h3{font-size:23px;margin:12px 0}
-p{line-height:1.6}
-.muted{font-size:13px;color:var(--muted)}
-.hero{height:470px;position:relative;margin-top:24px;background:#333;overflow:hidden}
-.hero img{width:100%;height:100%;object-fit:cover;filter:grayscale(100%)}
-.hero:after{content:"";position:absolute;inset:25% 0 0;background:linear-gradient(transparent,rgba(0,0,0,.8))}
-.heroText{position:absolute;z-index:2;bottom:24px;left:22px;color:white}
-.heroText h2{font-size:43px}
-.heroText p{font-size:10px;letter-spacing:2px}
-.btn{border:0;background:var(--ink);color:white;padding:15px 22px;font-size:11px;letter-spacing:1px;text-transform:uppercase}
-.btn.red{background:var(--red)}
-.btn.outline{background:transparent;border:1px solid var(--ink);color:var(--ink)}
-.heading{display:flex;justify-content:space-between;align-items:center;margin:35px 0 15px}
-.service{padding:17px 0;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:12px}
-.service strong{font:20px 'Playfair Display',serif}
-.service small{display:block;color:var(--muted);font-size:12px;margin-top:5px}
-.price{white-space:nowrap;font-size:14px}
-.editorial{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:28px 0}
-.editorial img{width:100%;height:190px;object-fit:cover;filter:grayscale(100%)}
-.editorial p{font:19px 'Playfair Display',serif}
-label{display:block;font-size:11px;letter-spacing:1px;margin-top:17px}
-input,select{width:100%;padding:14px;background:transparent;border:1px solid var(--line);margin-top:8px;border-radius:0;color:var(--ink)}
-.slots{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
-.slot{padding:12px 4px;border:1px solid var(--line);background:transparent;font-size:12px}
-.slot.selected{background:var(--ink);color:white}
-.products{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.product img{width:100%;height:180px;object-fit:cover;background:#d5d0c7}
-.product h3{font-size:20px;margin:9px 0}
-.product p{font-size:12px;color:var(--muted);margin:5px 0}
-.info{padding:20px 0;border-top:1px solid var(--line)}
-nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:520px;background:var(--bg);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,1fr);padding:10px 3px 17px;z-index:5}
-nav button{border:0;background:none;color:var(--muted);font-size:9px}
-nav button.active{color:var(--red);font-weight:bold}
-nav span{display:block;font-size:19px;margin-bottom:5px}
-footer{text-align:center;padding:30px 10px;font-size:9px;letter-spacing:2px;color:var(--muted)}
+a{color:inherit;text-decoration:none}
+header{height:76px;padding:0 6%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);background:#f5f5f3;position:sticky;top:0;z-index:10}
+.logo{font-size:19px;font-weight:700;letter-spacing:3px}
+.logo small{display:block;font-size:9px;letter-spacing:5px;font-weight:500;margin-top:4px}
+nav{display:flex;gap:28px;font-size:12px;text-transform:uppercase;letter-spacing:1px}
+.lang button{border:0;background:none;color:#888;padding:5px;font-size:12px}
+.lang button.active{color:#111;font-weight:700}
+.hero{padding:45px 6% 70px;display:grid;grid-template-columns:1fr 1.05fr;gap:5%;align-items:center;min-height:610px}
+.eyebrow{font-size:10px;letter-spacing:4px;color:#777;text-transform:uppercase}
+h1{font-family:"Playfair Display",serif;font-size:clamp(55px,7vw,105px);line-height:.98;font-weight:500;letter-spacing:-4px;margin:25px 0}
+.hero p{max-width:390px;color:#777;font-size:14px;line-height:1.8}
+.primary{border:1px solid #171717;background:#171717;color:white;padding:16px 27px;font-size:11px;letter-spacing:2px;text-transform:uppercase;margin-top:22px}
+.primary:hover{background:#444}
+.hero-image{height:510px;position:relative;overflow:hidden;background:#ddd}
+.hero-image img{width:100%;height:100%;object-fit:cover;object-position:center 30%;filter:grayscale(100%)}
+.image-label{position:absolute;bottom:22px;left:22px;color:white;font-size:10px;letter-spacing:3px;text-transform:uppercase}
+.section{padding:85px 6%;border-top:1px solid var(--line)}
+.section-head{display:flex;justify-content:space-between;align-items:end;margin-bottom:35px}
+h2{font-family:"Playfair Display",serif;font-size:clamp(36px,5vw,58px);font-weight:500;margin:12px 0}
+.sub{color:var(--muted);font-size:13px;line-height:1.7}
+.services{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.service{background:#fff;border:1px solid var(--line);padding:24px;min-height:155px;display:flex;flex-direction:column;justify-content:space-between;transition:.2s}
+.service:hover,.service.selected{border-color:#111}
+.service.selected{background:#ededeb}
+.service h3{font-size:16px;font-weight:500;margin:0 0 10px}
+.service .sub{font-size:11px}
+.service-bottom{display:flex;justify-content:space-between;align-items:center;margin-top:20px;font-size:13px}
+.service-bottom strong{font-size:17px}
+.booking-layout{display:grid;grid-template-columns:1fr 1fr;gap:50px}
+.booking-form{background:#fff;padding:30px;border:1px solid var(--line)}
+.field{margin-bottom:20px}
+.field label{display:block;font-size:10px;letter-spacing:2px;text-transform:uppercase;color:#777;margin-bottom:9px}
+.field input,.field select{width:100%;padding:14px;border:1px solid var(--line);background:#fff;outline:none;border-radius:0}
+.field input:focus,.field select:focus{border-color:#111}
+.slots{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.slot{padding:12px 4px;border:1px solid var(--line);background:#fff;font-size:12px}
+.slot.active{background:#171717;color:#fff;border-color:#171717}
+.slot:disabled{opacity:.3;cursor:not-allowed}
+.status{font-size:12px;color:#777;line-height:1.6;margin:15px 0}
+.wide{width:100%}
+.account{background:#171717;color:#fff}
+.account .sub{color:#aaa}
+.account .section-head{margin-bottom:20px}
+.booking-item{padding:18px 0;border-bottom:1px solid #444;font-size:13px;line-height:1.8}
+footer{padding:40px 6%;display:flex;justify-content:space-between;align-items:center;font-size:10px;letter-spacing:2px;color:#777}
+#notice{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#171717;color:white;padding:14px 20px;font-size:12px;z-index:30;display:none;max-width:90%;text-align:center}
+@media(max-width:750px){
+ header{height:65px;padding:0 5%}
+ nav{display:none}
+ .hero{padding:35px 5%;grid-template-columns:1fr;gap:30px}
+ .hero-image{height:390px;grid-row:1}
+ h1{font-size:65px}
+ .section{padding:60px 5%}
+ .services{grid-template-columns:1fr 1fr}
+ .booking-layout{grid-template-columns:1fr;gap:25px}
+ .booking-form{padding:20px}
+ footer{padding:30px 5%}
+}
+@media(max-width:420px){.services{grid-template-columns:1fr}.hero-image{height:330px}}
 </style>
 </head>
 <body>
-<div class="app">
+
 <header>
-  <div class="logo">BEYDULLAHOV</div>
+  <a class="logo" href="#">BEYDULLAHOV<small>HAIR ARTIST</small></a>
+  <nav>
+    <a href="#services" data-ru="Услуги" data-az="Xidmətlər">Услуги</a>
+    <a href="#booking" data-ru="Запись" data-az="Rezervasiya">Запись</a>
+    <a href="#account" data-ru="Мои записи" data-az="Rezervasiyalarım">Мои записи</a>
+  </nav>
   <div class="lang">
-    <button id="ru" class="active" onclick="setLang('ru')">RU</button> /
-    <button id="az" onclick="setLang('az')">AZ</button>
+    <button class="active" id="ruBtn" onclick="setLang('ru')">RU</button>
+    <button id="azBtn" onclick="setLang('az')">AZ</button>
   </div>
 </header>
 
-<section class="page active" id="home">
-  <div class="eyebrow" data-t="eyebrow">THE ART OF PERSONAL STYLE</div>
-  <h1 data-t="headline">Больше, чем<br>просто стрижка.</h1>
-  <p class="muted" data-t="subtitle">Индивидуальный стиль. Точность деталей. Твой образ.</p>
-
-  <div class="hero">
-    <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=1000" alt="BEYDULLAHOV fashion portrait">
-    <div class="heroText">
-      <p>BEYDULLAHOV · PRIVATE GROOMING</p>
-      <h2>Define<br>your style.</h2>
-      <button class="btn red" onclick="show('booking')" data-t="book">Записаться ↗</button>
-    </div>
+<main>
+<section class="hero">
+  <div>
+    <div class="eyebrow" data-ru="Индивидуальный стиль · Баку" data-az="Fərdi stil · Bakı">Индивидуальный стиль · Баку</div>
+    <h1>BEY<br>DULLAHOV</h1>
+    <div class="eyebrow">HAIR ARTIST</div>
+    <p data-ru="Стиль — это не просто внешний вид. Это индивидуальность, внимание к деталям и уверенность в себе." data-az="Stil sadəcə görünüş deyil. Bu fərdilik, detallara diqqət və özünəinamdır.">Стиль — это не просто внешний вид. Это индивидуальность, внимание к деталям и уверенность в себе.</p>
+    <button class="primary" onclick="document.querySelector('#booking').scrollIntoView()" data-ru="Записаться на услугу" data-az="Xidmət üçün yazıl">Записаться на услугу</button>
   </div>
+  <div class="hero-image">
+    <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=1200&q=85" alt="Men's fashion portrait">
+    <div class="image-label">BEYDULLAHOV · PERSONAL STYLE</div>
+  </div>
+</section>
 
-  <div class="heading"><h3 data-t="services">Выбранные услуги</h3><span class="eyebrow">01 / 03</span></div>
-  <div class="service"><div><strong data-t="haircut">Стрижка</strong><small data-t="haircutDesc">Стрижка и укладка · 60 минут</small></div><span class="price">30 AZN</span></div>
-  <div class="service"><div><strong data-t="beard">Оформление бороды</strong><small data-t="beardDesc">Уход и форма · 30 минут</small></div><span class="price">15 AZN</span></div>
-  <div class="service"><div><strong data-t="combo">Полный образ</strong><small data-t="comboDesc">Стрижка + борода · 90 минут</small></div><span class="price">45 AZN</span></div>
+<section class="section" id="services">
+  <div class="section-head">
+    <div><div class="eyebrow" data-ru="Меню услуг" data-az="Xidmət menyusu">Меню услуг</div><h2 data-ru="Услуги" data-az="Xidmətlər">Услуги</h2></div>
+    <div class="sub" data-ru="Профессиональный уход<br>и индивидуальный подход" data-az="Peşəkar qulluq<br>və fərdi yanaşma">Профессиональный уход<br>и индивидуальный подход</div>
+  </div>
+  <div class="services" id="servicesList">
+    <div class="service"><h3>Загрузка услуг...</h3></div>
+  </div>
+</section>
 
-  <div class="editorial">
+<section class="section" id="booking">
+  <div class="section-head">
+    <div><div class="eyebrow" data-ru="Выберите удобное время" data-az="Sizə uyğun vaxtı seçin">Выберите удобное время</div><h2 data-ru="Запись" data-az="Rezervasiya">Запись</h2></div>
+    <div class="sub">11:00 — 21:00<br>BAKU · AZERBAIJAN</div>
+  </div>
+  <div class="booking-layout">
     <div>
-      <img src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=600" alt="Men fashion">
-      <span class="eyebrow">THE EDITORIAL</span>
-      <p data-t="editorial1">Стиль — это личное заявление.</p>
+      <h3 data-ru="Ваше время. Ваш стиль." data-az="Sizin vaxtınız. Sizin stiliniz.">Ваше время. Ваш стиль.</h3>
+      <p class="sub" data-ru="Выберите услугу, дату и свободное время. После подтверждения запись появится в вашем личном кабинете." data-az="Xidməti, tarixi və boş vaxtı seçin. Təsdiqdən sonra rezervasiya şəxsi kabinetinizdə görünəcək.">Выберите услугу, дату и свободное время. После подтверждения запись появится в вашем личном кабинете.</p>
     </div>
-    <div>
-      <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=600" alt="Portrait">
-      <span class="eyebrow">THE EXPERIENCE</span>
-      <p data-t="editorial2">Детали создают разницу.</p>
-    </div>
-  </div>
-
-  <div class="heading"><h3 data-t="grooming">Мужской уход</h3></div>
-  <p class="muted" data-t="groomingDesc">Средства для волос, бороды и ежедневного ухода.</p>
-  <button class="btn outline" onclick="show('shop')" data-t="catalog">Открыть каталог ↗</button>
-</section>
-
-<section class="page" id="booking">
-  <div class="eyebrow">YOUR APPOINTMENT</div>
-  <h2 data-t="bookingTitle">Твоя запись.</h2>
-  <p class="muted" data-t="bookingDesc">Выбери услугу и удобное время.</p>
-
-  <form id="bookingForm">
-    <label data-t="serviceLabel">Услуга</label>
-    <select id="service">
-      <option value="haircut">Стрижка — 30 AZN · 60 мин</option>
-      <option value="beard">Борода — 15 AZN · 30 мин</option>
-      <option value="combo">Стрижка + борода — 45 AZN · 90 мин</option>
-    </select>
-
-    <label data-t="dateLabel">Дата</label>
-    <input id="date" type="date" required>
-
-    <label data-t="timeLabel">Время</label>
-    <div class="slots" id="slots">
-      <button type="button" class="slot" onclick="pick(this)">11:00</button>
-      <button type="button" class="slot" onclick="pick(this)">11:30</button>
-      <button type="button" class="slot" onclick="pick(this)">12:00</button>
-      <button type="button" class="slot" onclick="pick(this)">12:30</button>
-      <button type="button" class="slot" onclick="pick(this)">13:00</button>
-      <button type="button" class="slot" onclick="pick(this)">13:30</button>
-      <button type="button" class="slot" onclick="pick(this)">14:00</button>
-      <button type="button" class="slot" onclick="pick(this)">14:30</button>
-      <button type="button" class="slot" onclick="pick(this)">15:00</button>
-      <button type="button" class="slot" onclick="pick(this)">15:30</button>
-      <button type="button" class="slot" onclick="pick(this)">16:00</button>
-      <button type="button" class="slot" onclick="pick(this)">16:30</button>
-      <button type="button" class="slot" onclick="pick(this)">17:00</button>
-      <button type="button" class="slot" onclick="pick(this)">17:30</button>
-      <button type="button" class="slot" onclick="pick(this)">18:00</button>
-      <button type="button" class="slot" onclick="pick(this)">18:30</button>
-      <button type="button" class="slot" onclick="pick(this)">19:00</button>
-      <button type="button" class="slot" onclick="pick(this)">19:30</button>
-      <button type="button" class="slot" onclick="pick(this)">20:00</button>
-    </div>
-
-    <label data-t="nameLabel">Имя</label>
-    <input id="name" required placeholder="">
-
-    <label data-t="phoneLabel">Телефон</label>
-    <input id="phone" type="tel" placeholder="+994" required>
-
-    <button class="btn red" style="width:100%;margin-top:20px" type="submit" data-t="continue">Отправить заявку ↗</button>
-    <p class="muted" id="bookingMessage"></p>
-  </form>
-</section>
-
-<section class="page" id="appointments">
-  <div class="eyebrow">YOUR HISTORY</div>
-  <h2 data-t="visitsTitle">Мои визиты.</h2>
-  <div class="info">
-    <h3 data-t="noVisits">Пока нет записей</h3>
-    <p class="muted" data-t="visitsDesc">Здесь появятся твои предстоящие визиты и история.</p>
-    <button class="btn" onclick="show('booking')" data-t="book">Записаться</button>
-  </div>
-</section>
-
-<section class="page" id="shop">
-  <div class="eyebrow">MEN'S GROOMING DEPARTMENT</div>
-  <h2 data-t="shopTitle">Мужской уход.</h2>
-  <p class="muted" data-t="shopDesc">Средства для волос, бороды и ежедневного ухода.</p>
-  <div class="products">
-    <div class="product">
-      <img src="https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?w=600" alt="Hair care">
-      <h3 data-t="hairCare">Уход за волосами</h3>
-      <p data-t="hairDesc">Шампуни и укладка</p>
-      <strong data-t="coming">Скоро в каталоге</strong>
-    </div>
-    <div class="product">
-      <img src="https://images.unsplash.com/photo-1621607512214-68297480165e?w=600" alt="Beard care">
-      <h3 data-t="beardCare">Уход за бородой</h3>
-      <p data-t="beardDesc2">Масла, бальзамы, шампуни</p>
-      <strong data-t="coming">Скоро в каталоге</strong>
-    </div>
-    <div class="product">
-      <img src="https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?w=600" alt="Daily care">
-      <h3 data-t="dailyCare">Ежедневный уход</h3>
-      <p data-t="dailyDesc">Средства ежедневного ухода</p>
-      <strong data-t="coming">Скоро в каталоге</strong>
-    </div>
-    <div class="product">
-      <img src="https://images.unsplash.com/photo-1598440947619-2c35fc9aa908?w=600" alt="Styling">
-      <h3 data-t="styling">Стайлинг</h3>
-      <p data-t="stylingDesc">Пасты и помады</p>
-      <strong data-t="coming">Скоро в каталоге</strong>
+    <div class="booking-form">
+      <div class="field"><label data-ru="Услуга" data-az="Xidmət">Услуга</label><select id="serviceSelect"><option value="">Сначала загрузите услуги</option></select></div>
+      <div class="field"><label data-ru="Дата" data-az="Tarix">Дата</label><input type="date" id="dateInput"></div>
+      <div class="field"><label data-ru="Свободное время" data-az="Boş vaxt">Свободное время</label><div class="slots" id="slots"><span class="sub">Выберите услугу и дату</span></div></div>
+      <div class="field"><label data-ru="Ваше имя" data-az="Adınız">Ваше имя</label><input id="nameInput" placeholder="Имя и фамилия"></div>
+      <div class="field"><label data-ru="Телефон" data-az="Telefon">Телефон</label><input id="phoneInput" type="tel" placeholder="+994"></div>
+      <button class="primary wide" id="bookBtn" onclick="makeBooking()" data-ru="Подтвердить запись" data-az="Rezervasiyanı təsdiqlə">Подтвердить запись</button>
+      <div class="status" id="bookingStatus">Откройте приложение через Telegram, чтобы оформить запись.</div>
     </div>
   </div>
 </section>
 
-<section class="page" id="profile">
-  <div class="eyebrow">PERSONAL ACCOUNT</div>
-  <h2 data-t="profileTitle">Твой профиль.</h2>
-  <div class="info">
-    <h3 data-t="welcome">Добро пожаловать</h3>
-    <p class="muted" data-t="profileDesc">Здесь будут твои данные, история визитов и отзывы.</p>
+<section class="section account" id="account">
+  <div class="section-head">
+    <div><div class="eyebrow">PRIVATE CLIENT AREA</div><h2 data-ru="Мои записи" data-az="Rezervasiyalarım">Мои записи</h2></div>
   </div>
-  <div class="info">
-    <h3>BEYDULLAHOV CLUB</h3>
-    <p class="muted" data-t="clubDesc">Персональные предложения и привилегии.</p>
-  </div>
+  <p class="sub" data-ru="Ваши предстоящие и предыдущие визиты." data-az="Qarşıdakı və əvvəlki görüşləriniz.">Ваши предстоящие и предыдущие визиты.</p>
+  <button class="primary" onclick="loadBookings()" data-ru="Показать мои записи" data-az="Rezervasiyalarımı göstər">Показать мои записи</button>
+  <div id="bookingsList" class="status"></div>
 </section>
+</main>
 
-<footer>BEYDULLAHOV · PRIVATE GROOMING · BAKU</footer>
-
-<nav>
-  <button class="active" onclick="show('home',this)"><span>⌂</span><b data-t="navHome">Главная</b></button>
-  <button onclick="show('booking',this)"><span>＋</span><b data-t="navBook">Запись</b></button>
-  <button onclick="show('appointments',this)"><span>▤</span><b data-t="navVisits">Визиты</b></button>
-  <button onclick="show('shop',this)"><span>◇</span><b data-t="navShop">Уход</b></button>
-  <button onclick="show('profile',this)"><span>○</span><b data-t="navProfile">Профиль</b></button>
-</nav>
-</div>
+<footer><span>BEYDULLAHOV</span><span>HAIR ARTIST · BAKU</span><span>© 2026</span></footer>
+<div id="notice"></div>
 
 <script>
-const words = {
-ru:{
-eyebrow:"THE ART OF PERSONAL STYLE",
-headline:"Больше, чем<br>просто стрижка.",
-subtitle:"Индивидуальный стиль. Точность деталей. Твой образ.",
-book:"Записаться ↗",services:"Выбранные услуги",haircut:"Стрижка",
-haircutDesc:"Стрижка и укладка · 60 минут",beard:"Оформление бороды",
-beardDesc:"Уход и форма · 30 минут",combo:"Полный образ",
-comboDesc:"Стрижка + борода · 90 минут",
-editorial1:"Стиль — это личное заявление.",editorial2:"Детали создают разницу.",
-grooming:"Мужской уход",groomingDesc:"Средства для волос, бороды и ежедневного ухода.",
-catalog:"Открыть каталог ↗",bookingTitle:"Твоя запись.",
-bookingDesc:"Выбери услугу и удобное время.",serviceLabel:"Услуга",
-dateLabel:"Дата",timeLabel:"Время",nameLabel:"Имя",phoneLabel:"Телефон",
-continue:"Отправить заявку ↗",visitsTitle:"Мои визиты.",noVisits:"Пока нет записей",
-visitsDesc:"Здесь появятся твои предстоящие визиты и история.",
-shopTitle:"Мужской уход.",shopDesc:"Средства для волос, бороды и ежедневного ухода.",
-hairCare:"Уход за волосами",hairDesc:"Шампуни и укладка",beardCare:"Уход за бородой",
-beardDesc2:"Масла, бальзамы, шампуни",dailyCare:"Ежедневный уход",
-dailyDesc:"Средства ежедневного ухода",styling:"Стайлинг",stylingDesc:"Пасты и помады",
-coming:"Скоро в каталоге",profileTitle:"Твой профиль.",welcome:"Добро пожаловать",
-profileDesc:"Здесь будут твои данные, история визитов и отзывы.",
-clubDesc:"Персональные предложения и привилегии.",
-navHome:"Главная",navBook:"Запись",navVisits:"Визиты",navShop:"Уход",navProfile:"Профиль",
-needTime:"Выбери время.",success:"Это демонстрационная заявка. Настоящая запись будет подключена следующим этапом."
-},
-az:{
-eyebrow:"ŞƏXSİ ÜSLUB SƏNƏTİ",
-headline:"Sadəcə<br>saç kəsimi deyil.",
-subtitle:"Fərdi üslub. Detallara dəqiqlik. Sənin obrazın.",
-book:"Yazılmaq ↗",services:"Seçilmiş xidmətlər",haircut:"Saç kəsimi",
-haircutDesc:"Saç kəsimi və düzüm · 60 dəqiqə",beard:"Saqqal baxımı",
-beardDesc:"Saqqal forması · 30 dəqiqə",combo:"Tam obraz",
-comboDesc:"Saç + saqqal · 90 dəqiqə",
-editorial1:"Üslub şəxsi ifadədir.",editorial2:"Fərqi detallar yaradır.",
-grooming:"Kişi baxımı",groomingDesc:"Saç, saqqal və gündəlik qulluq məhsulları.",
-catalog:"Kataloqa bax ↗",bookingTitle:"Sənin görüşün.",
-bookingDesc:"Xidmət və uyğun vaxtı seç.",serviceLabel:"Xidmət",
-dateLabel:"Tarix",timeLabel:"Saat",nameLabel:"Ad",phoneLabel:"Telefon",
-continue:"Müraciəti göndər ↗",visitsTitle:"Görüşlərim.",noVisits:"Hələ rezervasiya yoxdur",
-visitsDesc:"Gələcək görüşlərin və tarixçən burada görünəcək.",
-shopTitle:"Kişi baxımı.",shopDesc:"Saç, saqqal və gündəlik qulluq məhsulları.",
-hairCare:"Saç baxımı",hairDesc:"Şampunlar və düzüm vasitələri",
-beardCare:"Saqqal baxımı",beardDesc2:"Yağlar, balzamlar, şampunlar",
-dailyCare:"Gündəlik qulluq",dailyDesc:"Gündəlik qulluq vasitələri",
-styling:"Stil vasitələri",stylingDesc:"Pastalar və pomadalar",
-coming:"Tezliklə kataloqda",profileTitle:"Sənin profilin.",welcome:"Xoş gəlmisən",
-profileDesc:"Şəxsi məlumatların, görüş tarixçən və rəylərin burada olacaq.",
-clubDesc:"Fərdi təkliflər və üstünlüklər.",
-navHome:"Ana səhifə",navBook:"Yazılmaq",navVisits:"Görüşlər",navShop:"Baxım",navProfile:"Profil",
-needTime:"Saatı seç.",success:"Bu nümayiş versiyasıdır. Real rezervasiya növbəti mərhələdə qoşulacaq."
+const API_URL = "https://lxoaaowtbpcqswkwctwq.supabase.co/functions/v1/hyper-task";
+const tg = window.Telegram?.WebApp;
+if (tg) { tg.ready(); tg.expand(); }
+
+let lang = "ru";
+let services = [];
+let selectedTime = "";
+
+const fallbackServices = [
+["Мужская стрижка",30,60],
+["Оформление бороды",15,30],
+["Стрижка + борода",40,90],
+["Окантовка",10,15],
+["Детская стрижка (от 5 лет)",30,60],
+["Стрижка машинкой (2 насадки)",20,30],
+["Тонирование головы",30,30],
+["Тонирование бороды",20,30],
+["Воск (одна зона)",5,15],
+["Королевское бритьё",20,30],
+["Бритьё головы",30,45],
+["Укладка",10,15]
+];
+
+function showNotice(message) {
+  const el = document.getElementById("notice");
+  el.textContent = message;
+  el.style.display = "block";
+  setTimeout(() => el.style.display = "none", 4000);
 }
-};
 
-let lang="ru";
-let selectedTime="";
+function escapeHtml(value) {
+  return String(value ?? "").replace(/[&<>"']/g, c => ({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+  }[c]));
+}
 
-function setLang(value){
-  lang=value;
-  document.documentElement.lang=value;
-  document.getElementById("ru").classList.toggle("active",value==="ru");
-  document.getElementById("az").classList.toggle("active",value==="az");
-  document.querySelectorAll("[data-t]").forEach(el=>{
-    const key=el.dataset.t;
-    if(words[value][key]) el.innerHTML=words[value][key];
+function setLang(value) {
+  lang = value;
+  document.documentElement.lang = value;
+  document.getElementById("ruBtn").classList.toggle("active", value === "ru");
+  document.getElementById("azBtn").classList.toggle("active", value === "az");
+  document.querySelectorAll("[data-ru]").forEach(el => {
+    el.innerHTML = el.dataset[value];
   });
-  const options=document.getElementById("service").options;
-  const serviceNames=value==="ru"
-    ? ["Стрижка — 30 AZN · 60 мин","Борода — 15 AZN · 30 мин","Стрижка + борода — 45 AZN · 90 мин"]
-    : ["Saç kəsimi — 30 AZN · 60 dəq","Saqqal — 15 AZN · 30 dəq","Saç + saqqal — 45 AZN · 90 dəq"];
-  for(let i=0;i<3;i++) options[i].text=serviceNames[i];
 }
 
-function show(id,button){
-  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
-  document.getElementById(id).classList.add("active");
-  document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
-  if(button) button.classList.add("active");
-  else {
-    const ids=["home","booking","appointments","shop","profile"];
-    document.querySelectorAll("nav button")[ids.indexOf(id)].classList.add("active");
-  }
-  window.scrollTo(0,0);
+async function api(action, extra = {}) {
+  const initData = tg?.initData || "";
+  if (!initData) throw new Error("Откройте приложение через Telegram-бота для авторизации.");
+  const response = await fetch(API_URL, {
+    method: "POST",
+    headers: {"Content-Type":"application/json"},
+    body: JSON.stringify({action, initData, ...extra})
+  });
+  const result = await response.json();
+  if (!response.ok || result.error) throw new Error(result.error || "Ошибка сервера");
+  return result;
 }
 
-function pick(button){
-  document.querySelectorAll(".slot").forEach(b=>b.classList.remove("selected"));
-  button.classList.add("selected");
-  selectedTime=button.textContent;
+function renderServices() {
+  const list = document.getElementById("servicesList");
+  const select = document.getElementById("serviceSelect");
+  list.innerHTML = "";
+  select.innerHTML = '<option value="">Выберите услугу</option>';
+
+  services.forEach(service => {
+    const card = document.createElement("div");
+    card.className = "service";
+    card.innerHTML = `
+      <div><h3>${escapeHtml(service.name)}</h3>
+      <div class="sub">${service.duration_minutes} минут</div></div>
+      <div class="service-bottom"><strong>${service.price} AZN</strong><span>↗</span></div>`;
+    card.onclick = () => {
+      select.value = service.id || "";
+      document.querySelectorAll(".service").forEach(x => x.classList.remove("selected"));
+      card.classList.add("selected");
+      if (service.id) loadSlots();
+      document.getElementById("booking").scrollIntoView({behavior:"smooth"});
+    };
+    list.appendChild(card);
+
+    const option = document.createElement("option");
+    option.value = service.id || "";
+    option.textContent = `${service.name} — ${service.price} AZN`;
+    select.appendChild(option);
+  });
 }
 
-document.getElementById("bookingForm").addEventListener("submit",function(event){
-  event.preventDefault();
-  const message=document.getElementById("bookingMessage");
-  if(!selectedTime){
-    message.textContent=words[lang].needTime;
+async function loadServices() {
+  services = fallbackServices.map((s,i) => ({
+    id: "", name: s[0], price: s[1], duration_minutes: s[2]
+  }));
+  renderServices();
+
+  if (!tg?.initData) {
+    document.getElementById("bookingStatus").textContent =
+      "Для реальной записи откройте приложение через Telegram.";
     return;
   }
-  message.textContent=words[lang].success;
-});
 
-const today=new Date();
-const localDate=new Date(today.getTime()-today.getTimezoneOffset()*60000)
-  .toISOString().split("T")[0];
-document.getElementById("date").min=localDate;
+  try {
+    const result = await api("services");
+    services = result.services || [];
+    renderServices();
+    document.getElementById("bookingStatus").textContent = "Услуги загружены. Выберите дату и время.";
+  } catch (error) {
+    document.getElementById("bookingStatus").textContent = error.message;
+  }
+}
+
+async function loadSlots() {
+  selectedTime = "";
+  const serviceId = document.getElementById("serviceSelect").value;
+  const date = document.getElementById("dateInput").value;
+  const container = document.getElementById("slots");
+
+  if (!serviceId || !date) {
+    container.innerHTML = '<span class="sub">Выберите услугу и дату</span>';
+    return;
+  }
+
+  container.innerHTML = '<span class="sub">Загружаем свободное время...</span>';
+
+  try {
+    const result = await api("availability", {service_id:serviceId, date});
+    container.innerHTML = "";
+    if (!result.slots?.length) {
+      container.innerHTML = '<span class="sub">Свободного времени нет.</span>';
+      return;
+    }
+    result.slots.forEach(time => {
+      const button = document.createElement("button");
+      button.className = "slot";
+      button.textContent = time;
+      button.onclick = () => {
+        selectedTime = time;
+        document.querySelectorAll(".slot").forEach(x => x.classList.remove("active"));
+        button.classList.add("active");
+      };
+      container.appendChild(button);
+    });
+  } catch (error) {
+    container.innerHTML = `<span class="sub">${escapeHtml(error.message)}</span>`;
+  }
+}
+
+async function makeBooking() {
+  const service_id = document.getElementById("serviceSelect").value;
+  const date = document.getElementById("dateInput").value;
+  const full_name = document.getElementById("nameInput").value.trim();
+  const phone = document.getElementById("phoneInput").value.trim();
+
+  if (!service_id || !date || !selectedTime || !full_name || !phone) {
+    showNotice("Заполните все поля и выберите время.");
+    return;
+  }
+
+  const button = document.getElementById("bookBtn");
+  button.disabled = true;
+  button.textContent = "Отправляем...";
+
+  try {
+    await api("book", {
+      service_id, date, time:selectedTime, full_name, phone
+    });
+    showNotice("Запись успешно подтверждена!");
+    document.getElementById("bookingStatus").textContent = "Ваша запись подтверждена.";
+    selectedTime = "";
+    document.getElementById("slots").innerHTML = "";
+    await loadBookings();
+    if (tg) tg.HapticFeedback?.notificationOccurred("success");
+  } catch (error) {
+    showNotice(error.message);
+  } finally {
+    button.disabled = false;
+    button.textContent = lang === "ru" ? "Подтвердить запись" : "Rezervasiyanı təsdiqlə";
+  }
+}
+
+async function loadBookings() {
+  const container = document.getElementById("bookingsList");
+  container.textContent = "Загружаем...";
+  try {
+    const result = await api("my_bookings");
+    container.innerHTML = "";
+    if (!result.bookings?.length) {
+      container.textContent = "У вас пока нет записей.";
+      return;
+    }
+    result.bookings.forEach(item => {
+      const div = document.createElement("div");
+      div.className = "booking-item";
+      const service = Array.isArray(item.services) ? item.services[0] : item.services;
+      div.innerHTML = `
+        <strong>${escapeHtml(service?.name || "Услуга")}</strong><br>
+        ${new Date(item.start_at).toLocaleString("ru-RU",{timeZone:"Asia/Baku"})}<br>
+        ${escapeHtml(item.status)}`;
+      if (["booked","confirmed"].includes(item.status)) {
+        const cancel = document.createElement("button");
+        cancel.className = "primary";
+        cancel.textContent = "Отменить запись";
+        cancel.onclick = async () => {
+          if (!confirm("Отменить эту запись?")) return;
+          try {
+            await api("cancel", {appointment_id:item.id});
+            showNotice("Запись отменена.");
+            loadBookings();
+          } catch (error) {
+            showNotice(error.message);
+          }
+        };
+        div.appendChild(cancel);
+      }
+      container.appendChild(div);
+    });
+  } catch (error) {
+    container.textContent = error.message;
+  }
+}
+
+document.getElementById("serviceSelect").addEventListener("change", loadSlots);
+document.getElementById("dateInput").addEventListener("change", loadSlots);
+
+const dateInput = document.getElementById("dateInput");
+const now = new Date();
+const localToday = new Date(now.getTime() - now.getTimezoneOffset()*60000).toISOString().slice(0,10);
+dateInput.min = localToday;
+const maxDate = new Date(now);
+maxDate.setDate(maxDate.getDate()+30);
+dateInput.max = new Date(maxDate.getTime()-maxDate.getTimezoneOffset()*60000).toISOString().slice(0,10);
+
+loadServices();
 </script>
 </body>
 </html>
