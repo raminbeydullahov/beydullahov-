@@ -325,3 +325,79 @@ async function loadSlots() {
 }
 
 async function makeBooking() {
+Используйте код с осторожностью.
+const service_id = document.getElementById("serviceSelect").value;
+const date = document.getElementById("dateInput").value;
+const full_name = document.getElementById("nameInput").value.trim();
+const phone = document.getElementById("phoneInput").value.trim();
+if (!service_id || !date || !selectedTime || !full_name || !phone) {
+showNotice("Заполните все поля и выберите время.");
+return;
+}
+const button = document.getElementById("bookBtn");
+button.disabled = true;
+button.textContent = "Отправляем...";
+try {
+await api("book", {
+service_id, date, time:selectedTime, full_name, phone
+});
+showNotice("Запись успешно подтверждена!");
+document.getElementById("bookingStatus").textContent = "Ваша запись подтверждена.";
+selectedTime = "";
+document.getElementById("slots").innerHTML = "";
+await loadBookings();
+if (tg) tg.HapticFeedback?.notificationOccurred("success");
+} catch (error) {
+showNotice(error.message);
+} finally {
+button.disabled = false;
+button.textContent = lang === "ru" ? "Подтвердить запись" : "Rezervasiyanı təsdiqlə";
+}
+}
+async function loadBookings() {
+const container = document.getElementById("bookingsList");
+container.textContent = "Загружаем...";
+try {
+const result = await api("my_bookings");
+container.innerHTML = "";
+if (!result.bookings?.length) {
+container.textContent = "У вас пока нет записей.";
+return;
+}
+result.bookings.forEach(item => {
+const div = document.createElement("div");
+div.className = "booking-item";
+const service = Array.isArray(item.services) ? item.services[0] : item.services;
+div.innerHTML =  <strong>${escapeHtml(service?.name || "Услуга")}</strong><br> ${new Date(item.start_at).toLocaleString("ru-RU",{timeZone:"Asia/Baku"})}<br> ${escapeHtml(item.status)};
+if (["booked","confirmed"].includes(item.status)) {
+const cancel = document.createElement("button");
+cancel.className = "primary";
+cancel.textContent = "Отменить запись";
+cancel.onclick = async () => {
+if (!confirm("Отменить эту запись?")) return;
+try {
+await api("cancel", {appointment_id:item.id});
+showNotice("Запись отменена.");
+loadBookings();
+} catch (error) {
+showNotice(error.message);
+}
+};
+div.appendChild(cancel);
+}
+container.appendChild(div);
+});
+} catch (error) {
+container.textContent = error.message;
+}
+}
+document.getElementById("serviceSelect").addEventListener("change", loadSlots);
+document.getElementById("dateInput").addEventListener("change", loadSlots);
+const dateInput = document.getElementById("dateInput");
+const now = new Date();
+const localToday = new Date(now.getTime() - now.getTimezoneOffset()*60000).toISOString().slice(0,10);
+dateInput.min = localToday;
+const maxDate = new Date(now);
+maxDate.setDate(maxDate.getDate()+30);
+dateInput.max = new Date(maxDate.getTime()-maxDate.getTimezoneOffset()*60000).toISOString().slice(0,10);
+loadServices();
