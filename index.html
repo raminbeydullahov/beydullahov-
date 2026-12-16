@@ -1,4 +1,4 @@
-
+html
 <!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -571,9 +571,9 @@ h2 {
 
 .booking-item {
   padding: 22px;
-  margin-top: 14px;
-  background: var(--bg);
 Используйте код с осторожностью.
+margin-top: 14px;
+background: var(--bg);
 border: 1px solid var(--line);
 font-size: 13px;
 line-height: 1.8;
@@ -780,7 +780,7 @@ select.appendChild(option);
 });
 }
 async function loadServices() {
-services = fallbackServices.map((s,i) => ({
+services = fallbackServices.map((s) => ({
 id: "", name: s[0], price: s[1], duration_minutes: s[2]
 }));
 renderServices();
